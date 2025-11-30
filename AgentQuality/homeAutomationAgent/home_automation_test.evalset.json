@@ -1,0 +1,78 @@
+{
+  "eval_set_id": "home_automation_test",
+  "name": "home_automation_test",
+  "eval_cases": [
+    {
+      "eval_id": "basic_device_control",
+      "conversation": [
+        {
+          "invocation_id": "e-698c91d0-bd83-4a95-a13f-c995fa332637",
+          "user_content": {
+            "parts": [
+              {
+                "text": "Turn on the desk lamp in the office"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "I've turned on the desk lamp in the office."
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "home_automation_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "adk-a4c39e79-ef3a-4ae5-a9af-c0b1fcde1685",
+                        "args": {
+                          "status": "ON",
+                          "location": "office",
+                          "device_id": "desk lamp"
+                        },
+                        "name": "set_device_status"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "home_automation_agent",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "adk-a4c39e79-ef3a-4ae5-a9af-c0b1fcde1685",
+                        "name": "set_device_status",
+                        "response": {
+                          "success": true,
+                          "message": "Successfully set the desk lamp in office to on."
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1764521869.25185
+        }
+      ],
+      "session_input": {
+        "app_name": "homeAutomationAgent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1764521947.7803714
+    }
+  ],
+  "creation_timestamp": 1764521923.8619049
+}
